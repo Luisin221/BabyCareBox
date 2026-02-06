@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.CalendarPage"
+             Title="Calendario"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Encabezado -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Calendario"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Vacunas y notas"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDark}"
+                           HorizontalOptions="Center" />
+
+                    <Label x:Name="StatusLabel"
+                           FontSize="14"
+                           TextColor="{StaticResource Gray600}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Navegación de mes -->
+            <Frame Style="{StaticResource CardFrame}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <Button Text="◀" Clicked="OnPrevMonthClicked" />
+                    <Label x:Name="MonthLabel"
+                           Grid.Column="1"
+                           HorizontalOptions="Center"
+                           FontAttributes="Bold" />
+                    <Button Text="▶"
+                            Grid.Column="2"
+                            Clicked="OnNextMonthClicked" />
+                </Grid>
+            </Frame>
+
+            <!-- Calendario -->
+            <Frame Style="{StaticResource CardFrame}">
+                <Grid x:Name="CalendarGrid"
+                      ColumnDefinitions="*,*,*,*,*,*,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                      ColumnSpacing="6"
+                      RowSpacing="6" />
+            </Frame>
+
+            <!-- NOTA DEL DÍA -->
+            <Frame x:Name="NoteFrame"
+                   IsVisible="False"
+                   Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label x:Name="NoteDateLabel"
+                           FontAttributes="Bold"
+                           FontSize="16" />
+
+                    <Editor x:Name="NoteEditor"
+                            MaxLength="120"
+                            Placeholder="Escribe una nota (máx. 120 caracteres)"
+                            AutoSize="TextChanges"
+                            HeightRequest="110"
+                            TextColor="Black"
+                            BackgroundColor="White" />
+
+                    <Button x:Name="SaveNoteButton"
+                            Text="GUARDAR NOTA"
+                            Clicked="OnSaveNoteClicked" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- VACUNAS DEL DÍA + ESTADO -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label x:Name="SelectedDayLabel"
+                           FontAttributes="Bold" />
+
+                    <!-- Lista de vacunas -->
+                    <CollectionView x:Name="DayEventsView"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame CornerRadius="14"
+                                       HasShadow="False"
+                                       BorderColor="#E5E5E5"
+                                       BackgroundColor="White"
+                                       Padding="12"
+                                       Margin="0,6,0,0">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Label Text="{Binding Title}"
+                                               FontAttributes="Bold"
+                                               FontSize="14"
+                                               TextColor="Black" />
+                                        <Label Text="{Binding Detail}"
+                                               FontSize="13"
+                                               TextColor="#666666" />
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label x:Name="EmptyDayLabel"
+                           Text="No hay vacunas programadas para este día"
+                           IsVisible="False" />
+
+                    <!-- Estado de vacunación (solo si hay vacunas ese día) -->
+                    <Frame x:Name="VaccinationFrame"
+                           IsVisible="False"
+                           CornerRadius="14"
+                           HasShadow="False"
+                           BorderColor="#E5E5E5"
+                           BackgroundColor="White"
+                           Padding="12">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Label Text="Registro de vacunación"
+                                   FontAttributes="Bold"
+                                   FontSize="14"
+                                   TextColor="Black" />
+
+                            <Label x:Name="VaccinationHintLabel"
+                                   FontSize="13"
+                                   TextColor="#666666"
+                                   Text="Marca si la vacuna fue aplicada en esta fecha." />
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button x:Name="VaccinatedYesButton"
+                                        Text="Sí, aplicada"
+                                        Clicked="OnVaccinatedYesClicked" />
+                                <Button x:Name="VaccinatedNoButton"
+                                        Grid.Column="1"
+                                        Text="No aplicada"
+                                        Clicked="OnVaccinatedNoClicked" />
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Frame>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

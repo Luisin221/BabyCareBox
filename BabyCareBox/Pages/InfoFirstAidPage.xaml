@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.InfoFirstAidPage"
+             Title="Primeros auxilios"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Primeros auxilios y signos de alarma"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="Acciones básicas ante emergencias y señales de peligro en recién nacidos y niños"
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- 1. ATRAGANTAMIENTO -->
+            <Frame x:Name="CardAtragantamiento"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAtragantamientoTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Atragantamiento"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowAtragantamiento"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Qué hacer si tose/respira y si no puede respirar."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameAtragantamiento"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="atragantamiento_poster.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+            <!-- 2. PARADA / NO RESPIRA -->
+            <Frame x:Name="CardRcp"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRcpTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Parada cardiorrespiratoria / No respira"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowRcp"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+               Text="Guía visual de RCP."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameRcp"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="aid_rcp.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+
+            <!-- 3. VÓMITOS -->
+            <Frame x:Name="CardVomitos"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnVomitosTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Vómitos"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowVomitos"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Manejo inicial e indicaciones de consulta médica."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameVomitos"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="aid_vomitos.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+
+            <!-- 4. DIFICULTAD PARA RESPIRAR -->
+            <Frame x:Name="CardRespirar"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRespirarTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Dificultad para respirar"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowRespirar"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Medidas iniciales y signos de urgencia."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameRespirar"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="img_respirar.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+            <!-- 5. CONVULSIONES -->
+            <Frame x:Name="CardConvulsiones"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnConvulsionesTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Convulsiones"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowConvulsiones"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Qué hacer y cuándo llamar 911."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameConvulsiones"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="img_convulsiones.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- 6. DESMAYO -->
+            <Frame x:Name="CardDesmayo"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnDesmayoTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Desmayo"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowDesmayo"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Posición segura y criterios de consulta."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameDesmayo"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="img_desmayo.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+            <!-- 7. QUEMADURAS -->
+            <Frame x:Name="CardQuemaduras"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnQuemadurasTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Quemaduras"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowQuemaduras"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Enfriar con agua y evitar pomadas."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameQuemaduras"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="img_quemaduras.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+
+
+            <!-- 8. GOLPES EN LA CABEZA -->
+            <Frame x:Name="CardGolpeCabeza"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnGolpeCabezaTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Golpes en la cabeza"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowGolpeCabeza"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Frío local y vigilancia 24 horas."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameGolpeCabeza"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="aid_golpe_cabeza.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+            <!-- 9. SANGRADO NASAL -->
+            <Frame x:Name="CardSangradoNasal"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSangradoNasalTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Sangrado nasal"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowSangradoNasal"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Cabeza hacia adelante y presión 10 minutos."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSangradoNasal"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="aid_sangrado_nasal.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+            <!-- SIGNOS DE ALARMA (RN) -->
+            <Frame x:Name="CardSignosAlarma"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSignosAlarmaTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Signos de alarma en recién nacidos"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowSignosAlarma"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Acudir inmediatamente a un establecimiento de salud."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSignosAlarma"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <Image Source="aid_signos_alarma.jpg"
+           Aspect="AspectFit"
+           HorizontalOptions="Fill" />
+            </Frame>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

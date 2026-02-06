@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.BabyProfilePage"
+             Title="Mi bebe"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Perfil del bebe"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="Registra datos basicos para un mejor seguimiento"
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- FOTO DEL BEBE -->
+            <Frame Style="{StaticResource InfoCard}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Foto del bebe"
+                           Style="{StaticResource InfoSectionTitle}" />
+
+                    <Frame CornerRadius="18"
+                           HasShadow="False"
+                           BorderColor="{StaticResource Gray300}"
+                           BackgroundColor="{StaticResource White}"
+                           Padding="12">
+
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="10">
+
+                            <Grid HeightRequest="220"
+                                  BackgroundColor="{StaticResource Gray100}"
+                                  Padding="10">
+
+                                <Image x:Name="BabyPhotoImage"
+                                       Aspect="AspectFill"
+                                       IsVisible="False" />
+
+                                <VerticalStackLayout x:Name="PhotoPlaceholder"
+                                                     HorizontalOptions="Center"
+                                                     VerticalOptions="Center">
+                                    <Label Text="No hay foto"
+                                           TextColor="{StaticResource Gray600}" />
+                                    <Label Text="Pulsa el boton para elegir una imagen"
+                                           FontSize="13"
+                                           TextColor="{StaticResource Gray500}" />
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                            <Button Grid.Row="1"
+                                    Text="Elegir foto"
+                                    Style="{StaticResource SoftButton}"
+                                    Clicked="OnPickPhotoClicked" />
+                        </Grid>
+
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- DATOS -->
+            <Frame Style="{StaticResource InfoCard}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Datos principales"
+               Style="{StaticResource InfoSectionTitle}" />
+
+                    <Label Text="Nombre" Style="{StaticResource InfoText}" />
+                    <Entry x:Name="NameEntry"
+               TextColor="Black"
+               Placeholder="Nombre del bebé"
+               PlaceholderColor="Gray"
+               BackgroundColor="White" />
+
+                    <Label Text="Fecha de nacimiento" Style="{StaticResource InfoText}" />
+                    <DatePicker x:Name="BirthDatePicker"
+                    Format="dd/MM/yyyy"
+                    TextColor="Black"
+                    BackgroundColor="White"
+                    DateSelected="OnBirthDateSelected" />
+
+                    <Label Text="Peso" Style="{StaticResource InfoText}" />
+                    <Entry x:Name="WeightEntry"
+               Keyboard="Numeric"
+               TextColor="Black"
+               Placeholder="Ej: 3.5"
+               PlaceholderColor="Gray"
+               BackgroundColor="White"
+               TextChanged="OnWeightChanged" />
+
+                    <Label Text="Unidad" Style="{StaticResource InfoText}" />
+                    <Picker x:Name="WeightUnitPicker"
+                TextColor="Black"
+                BackgroundColor="White"
+                Title="Selecciona unidad"
+                TitleColor="Gray"
+                SelectedIndexChanged="OnWeightUnitChanged">
+                        <Picker.Items>
+                            <x:String>Kg</x:String>
+                            <x:String>Libras</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button Text="Guardar"
+                Style="{StaticResource PrimaryButton}"
+                Clicked="SaveBabyData" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- VACUNAS -->
+            <Label Text="¿Vacuna aplicada?"
+                   Style="{StaticResource InfoText}" />
+
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <Button x:Name="VaccinatedYesButton"
+                        Text="Sí"
+                        Clicked="OnVaccinatedYesClicked" />
+                <Button x:Name="VaccinatedNoButton"
+                        Text="No"
+                        Clicked="OnVaccinatedNoClicked" />
+            </StackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

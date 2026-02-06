@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="BabyCareBox.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:BabyCareBox.Pages"
+    FlyoutBehavior="Disabled"
+
+    BackgroundColor="{StaticResource PrimaryDark}"
+    ForegroundColor="{StaticResource White}"
+
+    TitleColor="{StaticResource White}"
+    DisabledColor="{StaticResource Gray400}"
+    UnselectedColor="{StaticResource Gray200}"
+
+    TabBarBackgroundColor="{StaticResource PrimaryDark}"
+    TabBarForegroundColor="{StaticResource White}"
+    TabBarTitleColor="{StaticResource White}"
+    TabBarUnselectedColor="{StaticResource Gray200}">
+
+    <TabBar>
+        <Tab Title="Inicio">
+            <ShellContent Route="home" ContentTemplate="{DataTemplate pages:HomePage}" />
+        </Tab>
+
+        <Tab Title="Calendario">
+            <ShellContent Route="calendar" ContentTemplate="{DataTemplate pages:CalendarPage}" />
+        </Tab>
+
+        <Tab Title="Recursos">
+            <ShellContent Route="resources" ContentTemplate="{DataTemplate pages:ResourcesPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

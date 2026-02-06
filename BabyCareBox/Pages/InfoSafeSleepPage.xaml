@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.InfoSafeSleepPage"
+             Title="Sueño seguro"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Sueño seguro del bebé"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="Dormir bien es fundamental para el crecimiento, pero dormir seguro salva vidas. Estas recomendaciones ayudan a prevenir accidentes y el Síndrome de Muerte Súbita del Lactante (SMSL)."
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- 1) Posición correcta -->
+            <Frame x:Name="CardPosicion"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPosicionTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="¿Cómo debe dormir mi bebé? (posición correcta)"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowPosicion"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Siempre boca arriba, de día y de noche."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FramePosicion" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="sleep_posicion.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2) Lugar seguro -->
+            <Frame x:Name="CardLugar"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLugarTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Lugar seguro para dormir"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowLugar"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Cuna o moisés con colchón firme."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameLugar" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="sleep_lugar_seguro.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 3) Cuna vacía -->
+            <Frame x:Name="CardCunaVacia"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCunaVaciaTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Cuna vacía = cuna segura"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowCunaVacia"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Qué NO colocar dentro de la cuna."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameCunaVacia" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="sleep_cuna_vacia.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="Nunca colocar en la cuna:"
+                           Style="{StaticResource InfoSectionTitle}" />
+
+                    <Label Text="• Almohadas."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Peluches."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Mantas sueltas."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Cojines."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Protectores laterales."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Regla clave"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• En la cuna solo debe estar el bebé."
+                           Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 4) ¿Dormir juntos? -->
+            <Frame x:Name="CardDormirJuntos"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnDormirJuntosTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="¿Dormir juntos?"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowDormirJuntos"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Misma habitación sí; misma cama no."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameDormirJuntos" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="sleep_habitacion.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 5) Temperatura adecuada -->
+            <Frame x:Name="CardTemperatura"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTemperaturaTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Temperatura adecuada"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowTemperatura"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Evitar sobreabrigar y no cubrir la cabeza."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameTemperatura" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="sleep_temperatura.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 6) Ambiente saludable -->
+            <Frame x:Name="CardAmbiente"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAmbienteTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Ambiente saludable"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowAmbiente"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Evitar el humo del cigarrillo."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameAmbiente" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="sleep_no_fumar.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

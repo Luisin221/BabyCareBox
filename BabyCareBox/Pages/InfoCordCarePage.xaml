@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.InfoCordCarePage"
+             Title="Cuidado del cordón"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Higiene y cuidado del cordón umbilical"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="Indicaciones para mantener la asepsia y prevenir infecciones en el recién nacido"
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- SECCION A -->
+            <Frame x:Name="CardSeccionA"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSeccionATapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Cuidados del cordón umbilical en el recién nacido"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label x:Name="ArrowSeccionA"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+
+                    <Label Grid.Row="1"
+               Text="Mantener limpio, seco y expuesto al aire."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSeccionA" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+
+                    <Label Text="Recomendaciones generales"
+               Style="{StaticResource InfoSectionTitle}" />
+
+                    <Label Text="• No cubra el cordón umbilical con el pañal. Permita que esté en contacto con el aire para favorecer el secado."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Si es necesario, doble la parte superior del pañal hacia abajo para que el cordón quede destapado y no esté en contacto con la orina."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Mantenga el cordón limpio y seco. Realice la limpieza al menos 2 veces al día (o según indicación)."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Conjunto de actividades encaminadas a mantener la asepsia umbilical."
+               Style="{StaticResource InfoText}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- SECCION B -->
+            <Frame x:Name="CardSeccionB"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSeccionBTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Procedimiento de limpieza (paso a paso)"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label x:Name="ArrowSeccionB"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+
+                    <Label Grid.Row="1"
+               Text="Gasas estériles + alcohol 70° y técnica correcta."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSeccionB" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+
+                    <Label Text="Procedimiento"
+               Style="{StaticResource InfoSectionTitle}" />
+                    <Image Source="paso_1.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="1) Lavado de manos."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_2.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="2) Tome una gasa estéril por las 4 puntas, evitando tocar la parte central (la que entra en contacto con el ombligo)."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_3.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="3) Impregne la zona central de la gasa con alcohol de 70º."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_4.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="4) Limpie la base del ombligo con un movimiento de rotación alrededor del mismo."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_5.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="5) Con otra gasa estéril, limpie la parte distal del cordón (donde está la pinza)."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_6.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="6) No cubrir con gasa el ombligo para favorecer su desprendimiento (el secado es más rápido con contacto al aire)."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_7.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="7) Coloque el pañal doblado por debajo del cordón (o según sea necesario). Los pañales actuales son absorbentes; el RN suele estar en decúbito supino o lateral."
+               Style="{StaticResource InfoText}" />
+                    <Image Source="paso_8.jpg"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+                    <Label Text="8) Una vez desprendido el cordón, continúe la cura con alcohol de 70º durante 2 o 3 días más, hasta que cicatrice."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="9) Realizar curas 3 veces al día y siempre que sea necesario (si se mancha con deposiciones u orina)."
+               Style="{StaticResource InfoText}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- SECCION C -->
+            <Frame x:Name="CardSeccionC"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSeccionCTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Observaciones: baño e higiene general"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label x:Name="ArrowSeccionC"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+
+                    <Label Grid.Row="1"
+               Text="Jabón neutro, secado suave y cuidado de pliegues."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSeccionC" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="oserba.jpg"
+               Aspect="AspectFit"
+               HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- SECCION E -->
+            <Frame x:Name="CardSeccionE"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSeccionETapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Advertencias sobre el uso de antisépticos"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label x:Name="ArrowSeccionE"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+
+                    <Label Grid.Row="1"
+               Text="Qué no usar y alternativas recomendadas."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSeccionE" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="cordon_antisepticos.jpg"
+               Aspect="AspectFit"
+               HorizontalOptions="Fill" />
+
+
+
+                    <Label Text="Advertencias"
+               Style="{StaticResource InfoSectionTitle}" />
+
+                    <Label Text="• Líquido desinfectante de color rojo intenso: no se utiliza porque provoca piel seca, roja, escamosa y con mucha picazón en el recién nacido."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Derivados del yodo (povidona yodada): no se recomienda en RN porque el yodo puede entrar al cuerpo del bebé y alterar exámenes neonatales (simulando problemas tiroideos)."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Polvo de sulfamidas / talcos para heridas: pueden producir granitos y enrojecimiento."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Alcohol de 70º: ampliamente utilizado por su eficacia, bajo coste y accesibilidad."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Clorhexidina: líquido transparente, considerado de los más eficaces para prevenir y tratar la infección del ombligo (onfalitis)."
+               Style="{StaticResource InfoText}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- SECCION F -->
+            <Frame x:Name="CardSeccionF"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSeccionFTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Cuándo acudir al médico (signos de alarma)"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label x:Name="ArrowSeccionF"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+
+                    <Label Grid.Row="1"
+               Text="Signos de infección o complicación."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameSeccionF" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="cordon_alerta.png"
+               HeightRequest="150"
+               Aspect="AspectFit" />
+
+                    <Label Text="Acudir al médico si observa:"
+               Style="{StaticResource InfoSectionTitle}" />
+
+                    <Label Text="• Enrojecimiento alrededor del ombligo."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Secreción con mal olor."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Fiebre o sangrado persistente."
+               Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

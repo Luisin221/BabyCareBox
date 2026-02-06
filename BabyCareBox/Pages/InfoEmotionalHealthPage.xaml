@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.InfoEmotionalHealthPage"
+             Title="Salud emocional"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <!-- Título -->
+            <Label Text="Salud emocional de los padres"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="El bienestar emocional también es parte del cuidado del bebé"
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- IMAGEN 1 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_1.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 2 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_2.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 3 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_3.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 4 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_4.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 5 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_5.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 6 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_6.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 7 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_7.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+            <!-- IMAGEN 8 -->
+            <Frame Style="{StaticResource CardFrame}" Padding="0">
+                <Image Source="emocional_8.jpg"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.ResourcesPage"
+             Title="Recursos"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <Grid>
+        <!-- Fondo estrellado -->
+        <Image Source="fondo_estrellado"
+               Aspect="AspectFill"
+               Opacity="0.15" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="20">
+
+                <!-- Encabezado -->
+                <Frame Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="RECURSOS"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}"
+                               HorizontalOptions="Center" />
+
+                        <Label Text="Material de apoyo para el cuidado del bebé"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDark}"
+                               HorizontalOptions="Center" />
+
+                        <Label Text="Guías, enlaces y recomendaciones"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray600}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- PROGRESO + DIPLOMA -->
+                <Frame Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="Progreso en la aplicación"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+
+                        <Label x:Name="ProgressLabel"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray600}" />
+
+                        <Button x:Name="DiplomaButton"
+                                Text="DIPLOMA BLOQUEADO"
+                                Clicked="OnDiplomaClicked" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Sección QR GRANDE -->
+                <Frame Style="{StaticResource CardFrame}"
+                       Padding="16">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <Label Text="APRENDE MÁS SOBRE LA APLICACIÓN EN NUESTRA PÁGINA WEB"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}"
+                               HorizontalTextAlignment="Center" />
+
+                        <!-- QR grande -->
+                        <Image Source="codigoqr"
+                               Aspect="AspectFit"
+                               HeightRequest="360"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="FillAndExpand">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding OpenWebCommand}" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <Label Text="ESCANEA EL CÓDIGO QR PARA ABRIR LA PÁGINA WEB"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray600}"
+                               HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

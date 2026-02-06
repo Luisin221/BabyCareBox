@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.DiplomaPage"
+             Title="Diploma"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Fill">
+
+                    <Label Text="Reconocimiento"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Grid HeightRequest="180"
+                          HorizontalOptions="Fill"
+                          VerticalOptions="Center"
+                          IsClippedToBounds="True">
+
+                        <Image Source="consejodia.png"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               Opacity="0.95"
+                               HeightRequest="160"/>
+                    </Grid>
+
+                    <Label Text="¡Felicidades!"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label Text="Has recorrido todo el contenido de nuestra aplicación."
+                           FontSize="16"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource Gray600}" />
+
+                    <Label Text="Gracias por dedicar tiempo a aprender y cuidar cada día."
+                           FontSize="14"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource Gray600}" />
+
+                    <Label x:Name="UnlockedDateLabel"
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource Gray600}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.InfoVaccinesPage"
+             Title="Vacunación y controles"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Vacunación y controles de salud"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="Protección esencial para la salud del recién nacido y del niño. Sigue el esquema y acude a controles."
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- Intro: Importancia -->
+            <Frame x:Name="CardIntro"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnIntroTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="¿Por qué es importante vacunar?"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowIntro"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Prevención, inmunidad y protección comunitaria."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameIntro" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="• Previene enfermedades graves." Style="{StaticResource InfoText}" />
+                    <Label Text="• Fortalece el sistema inmunológico." Style="{StaticResource InfoText}" />
+                    <Label Text="• Protege al bebé y a la comunidad." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Recomendaciones -->
+            <Frame x:Name="CardRecom"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRecomTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Recomendaciones generales"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowRecom"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Cumplir esquema y asistir a controles."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameRecom" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="• Cumplir el esquema de vacunación." Style="{StaticResource InfoText}" />
+                    <Label Text="• Asistir a los controles médicos." Style="{StaticResource InfoText}" />
+                    <Label Text="• Conservar el carné de vacunas." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Cuándo consultar -->
+            <Frame x:Name="CardConsulta"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnConsultaTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Cuándo consultar al médico"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowConsulta"
+                           Grid.Column="1"
+                           Text="›"
+                           FontSize="20"
+                           TextColor="{StaticResource Gray600}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+                           Text="Señales de alerta tras vacunar."
+                           FontSize="13"
+                           TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameConsulta" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="• Fiebre persistente después de vacunar." Style="{StaticResource InfoText}" />
+                    <Label Text="• Reacciones intensas en el sitio de aplicación." Style="{StaticResource InfoText}" />
+                    <Label Text="• Decaimiento extremo del bebé." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ESQUEMA DE VACUNACIÓN -->
+            <Frame x:Name="CardSchedule"
+       Padding="14"
+       CornerRadius="16"
+       HasShadow="False"
+       BorderColor="{StaticResource Gray300}"
+       BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnScheduleTapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Esquema por edad"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowSchedule"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+                    <Label Grid.Row="1"
+               Text="Toque para ver el calendario de vacunas."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <!-- Contenedor (lista desplegable) -->
+            <Frame x:Name="FrameSchedule"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+
+                <VerticalStackLayout Spacing="10">
+
+
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="Recién nacido (0–24 horas)"
+               FontSize="15"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+               FontSize="18"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="BCG" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Protege contra tuberculosis grave." Style="{StaticResource InfoText}" />
+                            <Label Text="• Dosis única." Style="{StaticResource InfoText}" />
+                            <Label Text="• No requiere refuerzo." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Hepatitis B (HB)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Previene hepatitis B por transmisión madre–hijo." Style="{StaticResource InfoText}" />
+                            <Label Text="• Dosis al nacer." Style="{StaticResource InfoText}" />
+                            <Label Text="• La siguiente dosis va incluida en la hexavalente a los 2 meses." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 2 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="2 meses"
+               FontSize="15"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+               FontSize="18"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Rotavirus (1.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Próxima dosis: a los 4 meses." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Hexavalente (1.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Difteria, tétanos, tosferina, hepatitis B, polio, Hib." Style="{StaticResource InfoText}" />
+                            <Label Text="• Próxima dosis: a los 4 meses." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Neumococo 13 (1.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Próxima dosis: a los 4 meses." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 4 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="4 meses"
+               FontSize="15"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+               FontSize="18"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Rotavirus (2.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Última dosis. No requiere más dosis." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Hexavalente (2.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Próxima dosis: a los 6 meses." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Neumococo 13 (2.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Próxima dosis: a los 6 meses." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 6 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="6 meses"
+               FontSize="15"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+               FontSize="18"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Hexavalente (3.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Completa esquema primario." Style="{StaticResource InfoText}" />
+                            <Label Text="• Refuerzo: a los 18 meses." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Neumococo 13 (3.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Completa esquema. No requiere más dosis." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Polio bOPV (1.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Refuerzo: a los 18 meses y 5 años." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Influenza estacional (1.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Segunda dosis: 1 mes después." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 7 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="7 meses"
+   FontSize="15"
+   FontAttributes="Bold"
+   TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+   FontSize="18"
+   TextColor="{StaticResource Gray600}"
+   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Influenza estacional (2.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Luego: una dosis cada año." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 12 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="12 meses"
+   FontSize="15"
+   FontAttributes="Bold"
+   TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+   FontSize="18"
+   TextColor="{StaticResource Gray600}"
+   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="SRP (1.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Sarampión, rubéola y paperas." Style="{StaticResource InfoText}" />
+                            <Label Text="• Refuerzo: a los 18 meses." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Fiebre Amarilla (FA)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Dosis única. No requiere refuerzo." Style="{StaticResource InfoText}" />
+                            <Label Text="• Especialmente en zonas de riesgo." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 15 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="15 meses"
+   FontSize="15"
+   FontAttributes="Bold"
+   TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+   FontSize="18"
+   TextColor="{StaticResource Gray600}"
+   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Varicela" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Dosis única. No requiere refuerzo." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 18 meses -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="18 meses"
+   FontSize="15"
+   FontAttributes="Bold"
+   TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+   FontSize="18"
+   TextColor="{StaticResource Gray600}"
+   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="Hexavalente (refuerzo)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="Polio bOPV (2.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="SRP (2.ª dosis)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Próxima vacuna: a los 5 años." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 5 años -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="5 años"
+   FontSize="15"
+   FontAttributes="Bold"
+   TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+   FontSize="18"
+   TextColor="{StaticResource Gray600}"
+   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="DPT (refuerzo)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Difteria, tosferina y tétanos." Style="{StaticResource InfoText}" />
+
+                            <Label Text="Polio bOPV (refuerzo final)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Completa esquema de polio." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- ITEM: 9 años -->
+                    <Frame Padding="12" CornerRadius="14" HasShadow="False" BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <Label Text="9 años"
+   FontSize="15"
+   FontAttributes="Bold"
+   TextColor="{StaticResource PrimaryDarkText}" />
+                            <Label Text="›"
+   FontSize="18"
+   TextColor="{StaticResource Gray600}"
+   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                    <Frame Padding="12" Style="{StaticResource CardFrame}">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="VPH (Virus del Papiloma Humano)" Style="{StaticResource InfoSectionTitle}" />
+                            <Label Text="• Dosis única." Style="{StaticResource InfoText}" />
+                            <Label Text="• Para niñas y niños." Style="{StaticResource InfoText}" />
+                            <Label Text="• No requiere refuerzo." Style="{StaticResource InfoText}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

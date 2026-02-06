@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.HomePage"
+             Title="Inicio"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <Grid>
+
+        <!-- Fondo estrellado -->
+        <Image Source="estrellas.png"
+               Aspect="AspectFill"
+               Opacity="0.55"
+               InputTransparent="True" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20"
+                                 Spacing="16">
+
+                <!-- Header -->
+                <VerticalStackLayout Spacing="10"
+                                     HorizontalOptions="Center">
+
+                    <Label Text="¡Hola, Papás y Mamás!"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}"
+                           HorizontalTextAlignment="Center" />
+
+                    <!-- Logo (más grande) -->
+                    <Image Source="logo.png"
+                           HeightRequest="145"
+                           WidthRequest="145"
+                           HorizontalOptions="Center"
+                           Aspect="AspectFit" />
+                    <Label Text="Tu guía en cada paso"
+                           FontSize="17"
+                           TextColor="{StaticResource Gray600}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <!-- Tarjeta principal -->
+                <Frame Style="{StaticResource CardFrame}"
+                       Padding="0"
+                       HasShadow="False">
+
+                    <Grid RowDefinitions="170,Auto"
+                          RowSpacing="0">
+
+                        <!-- Imagen padres -->
+                        <Grid Grid.Row="0">
+                            <Image Source="padres.png"
+                                   Aspect="AspectFill"
+                                   Opacity="0.78"
+                                   InputTransparent="True" />
+                            <BoxView Color="{StaticResource Gray100}"
+                                     Opacity="0.18"
+                                     InputTransparent="True" />
+                        </Grid>
+
+                        <!-- Card inferior -->
+                        <VerticalStackLayout Grid.Row="1"
+                                             Padding="16"
+                                             Spacing="12"
+                                             BackgroundColor="{StaticResource Gray100}">
+
+                            <Label Text="Menú Principal"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource PrimaryDarkText}"
+                                   HorizontalTextAlignment="Center" />
+
+                            <Button Text="Explorar"
+                                    Clicked="OnExplorarClicked"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="{StaticResource White}"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    CornerRadius="18"
+                                    HeightRequest="44"
+                                    WidthRequest="170"
+                                    HorizontalOptions="Center"
+                                    Padding="18,8"
+                                    LineBreakMode="NoWrap" />
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Frame>
+
+                <!-- Accesos rápidos -->
+                <Frame Style="{StaticResource CardFrame}"
+                       Padding="16"
+                       HasShadow="False">
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+
+                        <!-- Consejo -->
+                        <VerticalStackLayout Grid.Column="0"
+                                             Spacing="8"
+                                             HorizontalOptions="Center">
+
+                            <Frame WidthRequest="64"
+                                   HeightRequest="64"
+                                   CornerRadius="32"
+                                   BorderColor="{StaticResource PrimaryDark}"
+                                   BackgroundColor="Transparent"
+                                   HasShadow="False"
+                                   Padding="14">
+                                <Image Source="consejo_dia.png"
+                                       Aspect="AspectFit" />
+                            </Frame>
+
+                            <Label Text="Consejo del Día"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray600}"
+                                   HorizontalTextAlignment="Center" />
+
+                            <!-- Botón táctil REAL -->
+                            <Button Text="Ir"
+                                    Clicked="OnTipClicked"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="{StaticResource White}"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    CornerRadius="14"
+                                    HeightRequest="34"
+                                    WidthRequest="70"
+                                    Padding="0"
+                                    HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <!-- Mi Bebé -->
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="8"
+                                             HorizontalOptions="Center">
+
+                            <Frame WidthRequest="64"
+                                   HeightRequest="64"
+                                   CornerRadius="32"
+                                   BorderColor="{StaticResource PrimaryDark}"
+                                   BackgroundColor="Transparent"
+                                   HasShadow="False"
+                                   Padding="14">
+                                <Image Source="mi_bebe.png"
+                                       Aspect="AspectFit" />
+                            </Frame>
+
+                            <Label Text="Mi Bebé"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray600}"
+                                   HorizontalTextAlignment="Center" />
+
+                            <!-- Botón táctil REAL -->
+                            <Button Text="Ir"
+                                    Clicked="OnBabyClicked"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="{StaticResource White}"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    CornerRadius="14"
+                                    HeightRequest="34"
+                                    WidthRequest="70"
+                                    Padding="0"
+                                    HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                        <!-- Kit -->
+                        <VerticalStackLayout Grid.Column="2"
+                                             Spacing="8"
+                                             HorizontalOptions="Center">
+
+                            <Frame WidthRequest="64"
+                                   HeightRequest="64"
+                                   CornerRadius="32"
+                                   BorderColor="{StaticResource PrimaryDark}"
+                                   BackgroundColor="Transparent"
+                                   HasShadow="False"
+                                   Padding="14">
+                                <Image Source="kit_producto.png"
+                                       Aspect="AspectFit" />
+                            </Frame>
+
+                            <Label Text="Productos del Kit"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray600}"
+                                   HorizontalTextAlignment="Center" />
+
+                            <!-- Botón táctil REAL -->
+                            <Button Text="Ir"
+                                    Clicked="OnKitClicked"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="{StaticResource White}"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    CornerRadius="14"
+                                    HeightRequest="34"
+                                    WidthRequest="70"
+                                    Padding="0"
+                                    HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.InfoBreastfeedingPage"
+             Title="Lactancia Materna y Alimentación Complementaria"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14">
+
+            <Label Text="Lactancia Materna y Alimentación Complementaria"
+                   Style="{StaticResource InfoTitle}" />
+
+            <Label Text="Recomendaciones para una alimentación segura y saludable. Incluye lactancia, extracción/almacenamiento y alimentación complementaria."
+                   Style="{StaticResource InfoSubtitle}" />
+
+            <!-- 2.1 -->
+            <Frame x:Name="Card21"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On21Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Lactancia materna"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow21" Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+                    <Label Grid.Row="1" Text="Importancia y recomendación OMS."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame21" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="¡Amamanta con orgullo!"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="La lactancia materna es la alimentación ideal para los bebés, ya que aporta nutrientes esenciales y protección contra enfermedades."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="La OMS recomienda lactancia exclusiva durante los primeros 6 meses y luego introducir alimentos complementarios seguros y nutritivos, manteniendo la lactancia hasta los 2 años o más."
+                           Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2.2.1 -->
+            <Frame x:Name="Card221"
+                   Padding="14"
+                   CornerRadius="16"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On221Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Beneficios de la lactancia materna"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow221"
+               Grid.Column="1"
+               Text="›"
+               FontSize="20"
+               TextColor="{StaticResource Gray600}"
+               VerticalOptions="Center"/>
+                    <Label Grid.Row="1"
+               Text="Para la madre y para el bebé."
+               FontSize="13"
+               TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame221"
+       IsVisible="False"
+       Padding="12"
+       Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Beneficios para la madre"
+               Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Disminuye el sangrado post parto."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Ayuda a que el útero vuelva a su estado normal."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Protege contra el cáncer de ovario, mama y útero."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Favorece la recuperación de la figura al utilizar reservas de grasa del embarazo."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Disminuye el riesgo de depresión posparto."
+               Style="{StaticResource InfoText}" />
+
+                    <Label Text="Beneficios para el bebé"
+               Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Protección contra diarrea, alergias, resfriados, infecciones del oído y muerte súbita."
+               Style="{StaticResource InfoText}" />
+                    <Label Text="• Disminuye la posibilidad de diabetes, hipertensión, obesidad y ciertos cánceres (leucemia, linfoma)."
+               Style="{StaticResource InfoText}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2.3 -->
+            <Frame x:Name="Card23"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On23Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Posturas al momento de dar de lactar"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow23" Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+                    <Label Grid.Row="1" Text="Agarre y posicionamiento."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame23" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nota clave"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• El bebé alcanza el pecho y no el pecho al bebé."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Recomendación"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Asegure contacto cercano, cabeza y cuerpo alineados. Espere una boca bien abierta y un buen agarre."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Link de video"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Style="{StaticResource InfoText}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• " />
+                                <Span Text="Correcto posicionamiento de la madre y el bebé para dar de lactar"
+                  TextColor="{StaticResource PrimaryDark}"
+                  TextDecorations="Underline">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnVideoPosicionamientoTapped" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Frame Padding="0"
+HasShadow="False"
+CornerRadius="16"
+BorderColor="{StaticResource Gray300}"
+BackgroundColor="White">
+
+
+                        <Image Source="bf_posicion.jpg"
+            Aspect="AspectFit"
+            HorizontalOptions="Fill" />
+                    </Frame>
+
+
+
+
+                    <!-- IMAGEN 2 -->
+                    <Frame Padding="0"
+HasShadow="False"
+CornerRadius="16"
+BorderColor="{StaticResource Gray300}"
+BackgroundColor="White">
+                        <Image Source="da_posicion.jpg"
+            Aspect="AspectFit"
+            HorizontalOptions="Fill" />
+                    </Frame>
+
+                    <!-- IMAGEN 3 -->
+                    <Frame Padding="0"
+HasShadow="False"
+CornerRadius="16"
+BorderColor="{StaticResource Gray300}"
+BackgroundColor="White">
+
+
+                        <Image Source="cu_posicion.jpg"
+            Aspect="AspectFit"
+            HorizontalOptions="Fill" />
+                    </Frame>
+
+                    <!-- IMAGEN 4 -->
+                    <Frame Padding="0"
+HasShadow="False"
+CornerRadius="16"
+BorderColor="{StaticResource Gray300}"
+BackgroundColor="White">
+
+                        <Image Source="ac_posicion.jpg"
+            Aspect="AspectFit"
+            HorizontalOptions="Fill" />
+                    </Frame>
+
+                    <!-- LINK DE VIDEO -->
+                    <Label Text="Link de video"
+Style="{StaticResource InfoSectionTitle}" />
+
+                    <Label Style="{StaticResource InfoText}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• " />
+                                <Span Text="LACTANCIA MATERNA: posiciones para amamantar y técnicas para un buen agarre | Cachitos de Mamá"
+           TextColor="{StaticResource PrimaryDark}"
+           TextDecorations="Underline">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnVideoAgarreTapped" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2.4 -->
+            <Frame x:Name="Card24"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On24Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Extraer, recolectar y almacenar la leche"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow24" Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+                    <Label Grid.Row="1" Text="Recipientes, preparación y extracción."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame24" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="¿En qué recipientes debe recolectar la leche?"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Frascos de vidrio con tapa plástica de boca ancha." Style="{StaticResource InfoText}" />
+                    <Label Text="• Lavar frascos y tapas con agua y jabón; luego hervir 5 minutos a fuego medio." Style="{StaticResource InfoText}" />
+                    <Label Text="• No usar frascos plásticos (por ejemplo, los de recolección de orina)." Style="{StaticResource InfoText}" />
+                    <Label Text="• Tras hervir, colocar boca abajo para secado natural." Style="{StaticResource InfoText}" />
+                    <Label Text="• Al cerrar, evitar tocar la parte interna del frasco y la tapa." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Prepárese para recolectar la leche"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Recójase el cabello." Style="{StaticResource InfoText}" />
+                    <Label Text="• Lávese las manos con agua y jabón líquido." Style="{StaticResource InfoText}" />
+                    <Label Text="• Uñas limpias y cortas." Style="{StaticResource InfoText}" />
+                    <Label Text="• Lávese los senos solo con agua y séquelos con papel desechable limpio." Style="{StaticResource InfoText}" />
+                    <Label Text="• Abra el frasco y ponga la tapa sobre la mesa con la abertura hacia abajo." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo calentar la leche materna?"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Caliente agua en una olla, apague la hornilla y coloque el frasco dentro del agua caliente."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• ¡NO CALIENTE EN EL MICROONDAS!"
+                           Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2.4.1 -->
+            <Frame x:Name="Card241"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On241Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="¿Cómo debe extraer su leche?"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow241" Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+                    <Label Grid.Row="1" Text="Masaje y técnica manual."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame241" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="bf_extraccion_pasos.png"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="Técnica de extracción (manual)"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Masajee los senos con las yemas de los dedos."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Inicie por la parte superior con movimientos circulares (sentido de las manecillas del reloj), desde la base hacia el pezón."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Siga en espiral hacia la areola para estimular la salida de leche."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Coloque el pulgar encima y dos dedos debajo, a 2–3 cm del pezón (no sobre los bordes exteriores de la areola)."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Forme una “C”, con los dedos en posición 6 y 12 del reloj, alineados con el pezón."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Presione el seno contra las costillas y pinze los dedos para extraer la leche."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Repita rítmicamente: colocar, presionar, pinzar… hasta vaciar reservas."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Al finalizar, tape bien el frasco y almacene."
+                           Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2.4.2 -->
+            <Frame x:Name="Card242"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On242Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Tiempo de almacenaje"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow242" Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+                    <Label Grid.Row="1" Text="Ambiente, refrigeración y congelación."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame242" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="bf_tiempos_almacenamiento.jpg"
+Aspect="AspectFit"
+HorizontalOptions="Fill" />
+
+
+                    <Label Text="Mensaje clave"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Una vez descongelada, la leche materna NO debe volver a congelarse. Si queda leche sin consumir, debe desecharse."
+                           Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- 2.5 -->
+            <Frame x:Name="Card25"
+                   Padding="14"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource Gray300}"
+                   BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="On25Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="Alimentación complementaria"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="Arrow25" Grid.Column="1" Text="›" FontSize="20" TextColor="{StaticResource Gray600}" VerticalOptions="Center"/>
+                    <Label Grid.Row="1" Text="Desde los 6 meses hasta los 2 años."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="Frame25" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Información general"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="La alimentación adecuada después de los 6 meses hasta los 2 años determina crecimiento, desarrollo y protección frente a enfermedades, y reduce el riesgo de muerte. Debe mantenerse la lactancia y vigilar que los alimentos sean oportunos, adecuados e inocuos."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Oportuna: iniciar a partir de los 6 meses (no antes ni después)."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Adecuada: de acuerdo a la edad."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• Inocua: alimentos limpios y bien preparados."
+                           Style="{StaticResource InfoText}" />
+                    <Label Text="• El niño/a debe tener utensilios propios (plato, cuchara suave, vaso)."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Antes de los 12 meses, evitar alimentos que pueden causar alergias:"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Leche de vaca y derivados, clara de huevo, pescado, soya, maní."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="No ofrecer:"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Embutidos, gaseosas, caramelos, gelatinas, conservas, mariscos, mantequilla, mayonesa, margarina, sal, azúcar, café, mandarina, naranja o limón."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Link de video"
+                           Style="{StaticResource InfoSectionTitle}" />
+                    <Label Style="{StaticResource InfoText}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="• " />
+                                <Span Text="Guia de alimentación complementaria"
+                                      TextColor="{StaticResource PrimaryDark}"
+                                      TextDecorations="Underline">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnVideoAlimentacionTapped" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <Image Source="meses_68.jpg"
+       Aspect="AspectFit"
+       HorizontalOptions="Fill" />
+
+                    <Image Source="meses_912.jpg"
+       Aspect="AspectFit"
+       HorizontalOptions="Fill" />
+
+                    <Image Source="meses_12.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+
+                </VerticalStackLayout>
+            </Frame>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

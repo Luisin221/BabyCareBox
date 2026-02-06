@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.MenuPage"
+             Title="Menú Principal"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Encabezado (tarjeta) -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="Menú Principal: BabyCareBox"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Tu guía esencial para los primeros pasos"
+                           FontSize="14"
+                           TextColor="{StaticResource Gray600}"
+                           HorizontalOptions="Center" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Estado de vacunas (tarjeta) -->
+            
+
+            <!-- Secciones -->
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Secciones"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryDarkText}" />
+
+                <Label Grid.Column="1"
+                       Text="Toque una tarjeta"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray600}"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Menú en 2 columnas (tarjetas) -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+
+                <!-- Lactancia -->
+                <Frame Grid.Row="0" Grid.Column="0"
+                       Padding="14"
+                       CornerRadius="16"
+                       HasShadow="False"
+                       BorderColor="{StaticResource Gray300}"
+                       BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBreastfeedingTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="🤱" FontSize="22" VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="Lactancia materna"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="Posturas, extracción y alimentación."
+                               FontSize="13"
+                               TextColor="{StaticResource Gray600}" />
+                    </Grid>
+                </Frame>
+
+                <!-- Vacunación -->
+                <Frame Grid.Row="0" Grid.Column="1"
+                       Padding="14"
+                       CornerRadius="16"
+                       HasShadow="False"
+                       BorderColor="{StaticResource Gray300}"
+                       BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnVaccinesTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="💉" FontSize="22" VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="Vacunación"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="Esquema por edad y refuerzos."
+                               FontSize="13"
+                               TextColor="{StaticResource Gray600}" />
+                    </Grid>
+                </Frame>
+
+                <!-- Cordón -->
+                <Frame Grid.Row="1" Grid.Column="0"
+                       Padding="14"
+                       CornerRadius="16"
+                       HasShadow="False"
+                       BorderColor="{StaticResource Gray300}"
+                       BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCordTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="🧼" FontSize="22" VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="Higiene del cordón"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="Limpieza y prevención de infección."
+                               FontSize="13"
+                               TextColor="{StaticResource Gray600}" />
+                    </Grid>
+                </Frame>
+
+                <!-- Sueño seguro -->
+                <Frame Grid.Row="1" Grid.Column="1"
+                       Padding="14"
+                       CornerRadius="16"
+                       HasShadow="False"
+                       BorderColor="{StaticResource Gray300}"
+                       BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSleepTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="🛏️" FontSize="22" VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="Sueño seguro"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="SMSL, cuna segura y ambiente."
+                               FontSize="13"
+                               TextColor="{StaticResource Gray600}" />
+                    </Grid>
+                </Frame>
+
+                <!-- Signos de alarma -->
+                <Frame Grid.Row="2" Grid.Column="0"
+                       Padding="14"
+                       CornerRadius="16"
+                       HasShadow="False"
+                       BorderColor="{StaticResource Gray300}"
+                       BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFirstAidTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="🚨" FontSize="22" VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="Signos de alarma"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="Primeros auxilios y emergencias."
+                               FontSize="13"
+                               TextColor="{StaticResource Gray600}" />
+                    </Grid>
+                </Frame>
+
+                <!-- Salud de los padres -->
+                <Frame Grid.Row="2" Grid.Column="1"
+                       Padding="14"
+                       CornerRadius="16"
+                       HasShadow="False"
+                       BorderColor="{StaticResource Gray300}"
+                       BackgroundColor="White">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnEmotionalTapped"/>
+                    </Frame.GestureRecognizers>
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" ColumnSpacing="10" RowSpacing="2">
+                        <Label Text="🧠" FontSize="22" VerticalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="Salud de los padres"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryDarkText}" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="Bienestar emocional y apoyo."
+                               FontSize="13"
+                               TextColor="{StaticResource Gray600}" />
+                    </Grid>
+                </Frame>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

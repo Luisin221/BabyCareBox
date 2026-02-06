@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BabyCareBox.Pages.KitProductsPage"
+             Title="Productos del Kit"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Encabezado -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Productos del Kit"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Elementos incluidos para el cuidado del bebé"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDark}"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Toque un producto para ver su uso y advertencias"
+                           FontSize="14"
+                           TextColor="{StaticResource Gray600}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Mensaje -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Importante"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+
+                    <Label Text="No todos los bebés necesitan los mismos cuidados todo el tiempo. Observe a su bebé, actúe con calma y ante cualquier duda, consulte con un profesional de salud. Este kit está diseñado para acompañarle, no para reemplazar la atención médica."
+                           FontSize="14"
+                           TextColor="{StaticResource Gray600}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 1. Cortaúñas -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto1" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto1Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="1. Cortaúñas para bebé" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto1" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Corte seguro para evitar rasguños."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto1" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="products_01_cortaunas.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Sirve para mantener las uñas del bebé cortas y evitar que se rasguñe la cara o el cuerpo."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Cortar las uñas cuando el bebé esté tranquilo o dormido." Style="{StaticResource InfoText}" />
+                    <Label Text="• Sujetar suavemente el dedo y cortar solo la parte blanca de la uña." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No cortar las uñas demasiado cortas." Style="{StaticResource InfoText}" />
+                    <Label Text="• Hacerlo con buena luz." Style="{StaticResource InfoText}" />
+                    <Label Text="• Si tienes miedo, puedes limarlas primero." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 2. Lima -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto2" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto2Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="2. Lima de uñas para bebé" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto2" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Suaviza bordes luego del corte."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto2" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_02_lima.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Ayuda a suavizar los bordes de las uñas después de cortarlas." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Pasar la lima suavemente en una sola dirección." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No limar con fuerza." Style="{StaticResource InfoText}" />
+                    <Label Text="• Usar solo limas especiales para bebés." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 3. Tijeras -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto3" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto3Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="3. Tijeras de punta redondeada" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto3" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Precisión y seguridad."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto3" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_03_tijeras.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Permiten cortar las uñas del bebé con mayor precisión y seguridad." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Usar con movimientos lentos y firmes, sosteniendo bien la mano del bebé." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Siempre usar tijeras con punta redondeada." Style="{StaticResource InfoText}" />
+                    <Label Text="• No usarlas si el bebé está inquieto." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 4. Cepillo -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto4" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto4Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="4. Cepillo suave para bebé" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto4" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Peinado suave y apoyo para costra láctea."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto4" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_04_cepillo.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Sirve para peinar suavemente el cabello y ayudar a retirar la costra láctea sin lastimar el cuero cabelludo."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Cepillar suavemente después del baño o cuando el cabello esté seco." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No cepillar con fuerza." Style="{StaticResource InfoText}" />
+                    <Label Text="• Usar solo cepillos diseñados para bebés." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 5. Peine -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto5" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto5Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="5. Peine para bebé" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto5" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Desenreda con cuidado."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto5" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_05_peine.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Ayuda a desenredar el cabello fino del bebé." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Peinar con cuidado, sin tirar del cabello." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No usar peines con puntas duras." Style="{StaticResource InfoText}" />
+                    <Label Text="• Evitar peinar si el bebé está incómodo." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 6. Gasas -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto6" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto6Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="6. Gasas estériles" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto6" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Limpieza de ojos, piel sensible y cordón."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto6" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_06_gasas.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Sirven para limpiar ojos, piel sensible y el cordón umbilical." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Humedecer con suero fisiológico o agua hervida y fría." Style="{StaticResource InfoText}" />
+                    <Label Text="• Limpiar suavemente sin frotar." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Usar una gasa nueva para cada limpieza." Style="{StaticResource InfoText}" />
+                    <Label Text="• No reutilizar gasas." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 7. Suero -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto7" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto7Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="7. Suero fisiológico (monodosis)" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto7" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Apoyo para limpieza y congestión."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto7" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_07_suero.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Ayuda a limpiar ojos y nariz, y a aflojar la mucosidad si el bebé está congestionado."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Colocar unas gotas sobre una gasa o directamente en la nariz si hay congestión visible."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Usar solo monodosis." Style="{StaticResource InfoText}" />
+                    <Label Text="• No reutilizar el envase abierto." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 8. Termómetro -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto8" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto8Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="8. Termómetro digital" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto8" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Medición segura de temperatura."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto8" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+
+                    <Image Source="products_08_termometro.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Permite medir la temperatura corporal del bebé y detectar fiebre." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Colocar en la axila del bebé, mantener el brazo cerrado y esperar el pitido."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Si la temperatura es mayor a 37.5 °C, consultar al médico." Style="{StaticResource InfoText}" />
+                    <Label Text="• No usar termómetros de mercurio." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 9. Jabón -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto9" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto9Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="9. Jabón neutro para bebé" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto9" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Higiene sin irritar la piel."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto9" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_09_jabon.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Permite bañar al bebé sin dañar su piel delicada." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Usar una pequeña cantidad durante el baño, enjuagar bien y secar con toalla suave."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No usar jabones con perfume fuerte." Style="{StaticResource InfoText}" />
+                    <Label Text="• No bañar al bebé con agua muy caliente." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- ===================== -->
+            <!-- 11. Pañales -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto11" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto11Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="11. Pañales para recién nacido" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto11" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Mantienen limpio y seco."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto11" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_11_panales.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Mantienen al bebé limpio y seco." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Cambiar el pañal cada vez que esté sucio o mojado, sin apretar el abdomen."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No cubrir el cordón umbilical." Style="{StaticResource InfoText}" />
+                    <Label Text="• Cambiar frecuentemente para evitar irritaciones." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+
+            <!-- ===================== -->
+            <!-- 13. Babero -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto13" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto13Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="13. Babero de algodón" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto13" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Protege la ropa de saliva/leche."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto13" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+                    <Image Source="products_13_babero.jpg"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Protege la ropa del bebé de saliva o restos de leche." Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Colocar sin apretar el cuello y cambiar cuando esté húmedo." Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• No dejar al bebé dormido con baberos gruesos." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ===================== -->
+            <!-- 15. Manual + QR -->
+            <!-- ===================== -->
+            <Frame x:Name="CardProducto15" Padding="14" CornerRadius="16" HasShadow="False"
+                   BorderColor="{StaticResource Gray300}" BackgroundColor="White">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProducto15Tapped"/>
+                </Frame.GestureRecognizers>
+
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+                    <Label Text="15. Manual impreso + Código QR a la app" FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryDarkText}" />
+                    <Label x:Name="ArrowProducto15" Grid.Column="1" Text="›" FontSize="20"
+                           TextColor="{StaticResource Gray600}" VerticalOptions="Center" />
+                    <Label Grid.Row="1" Text="Guía y acceso a contenidos de la app."
+                           FontSize="13" TextColor="{StaticResource Gray600}" />
+                </Grid>
+            </Frame>
+
+            <Frame x:Name="FrameProducto15" IsVisible="False" Padding="12" Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+
+
+                    <Image Source="products_15_manual_qr.png"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Fill" />
+
+                    <Label Text="¿Para qué sirve?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Brinda información confiable y acompañamiento a los padres en el cuidado diario del bebé."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="¿Cómo se utiliza?" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• Escanear el código QR y acceder a los contenidos educativos de la app BabyCareBox."
+                           Style="{StaticResource InfoText}" />
+
+                    <Label Text="Advertencias" Style="{StaticResource InfoSectionTitle}" />
+                    <Label Text="• La app no reemplaza al personal de salud." Style="{StaticResource InfoText}" />
+                    <Label Text="• Ante signos de alarma, acudir a un centro médico." Style="{StaticResource InfoText}" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
